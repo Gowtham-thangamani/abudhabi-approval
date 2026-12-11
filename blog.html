@@ -390,7 +390,7 @@
             </div>
 
             <!-- DYNAMIC BLOGS CONTAINER -->
-            <div id="dynamic-blogs-container">
+            <div id="dynamic-blogs-container"><div class="section-full p-tb20 inner-page-padding"><div class="container"><h4 class="post-title"><a href="abu-dhabi-building-permit-guide-tamm.html">Building Permit in Abu Dhabi via TAMM: 2027 Guide</a></h4><p>Building or extending in Abu Dhabi? Here is how the building permit works through TAMM in 2027, and which approvals come with it.</p></div></div><div class="section-full p-tb20 inner-page-padding"><div class="container"><h4 class="post-title"><a href="estidama-pearl-rating-guide-abu-dhabi.html">Estidama Pearl Rating in Abu Dhabi: A Practical Guide</a></h4><p>Every new building in Abu Dhabi must meet Estidama. Here is how the Pearl Rating System works and how to plan for it from day one.</p></div></div><div class="section-full p-tb20 inner-page-padding"><div class="container"><h4 class="post-title"><a href="abu-dhabi-civil-defence-approval-guide.html">Abu Dhabi Civil Defence (ADCD) Approval: Step-by-Step</a></h4><p>ADCD approval is needed for almost every building and fit-out in Abu Dhabi. Here are the stages, what is checked and how to avoid rejection.</p></div></div><div class="section-full p-tb20 inner-page-padding"><div class="container"><h4 class="post-title"><a href="adafsa-restaurant-approval-abu-dhabi.html">ADAFSA Approval for Restaurants and Cafes in Abu Dhabi</a></h4><p>Every food business in Abu Dhabi needs ADAFSA approval. Here is the route from kitchen layout to opening day, and the mistakes to avoid.</p></div></div><div class="section-full p-tb20 inner-page-padding"><div class="container"><h4 class="post-title"><a href="villa-extension-permit-abu-dhabi.html">Villa Extension Permit in Abu Dhabi: What You Need</a></h4><p>Extending or modifying your villa in Abu Dhabi or Al Ain? Here is the approval route through TAMM and what to check before you design.</p></div></div>
                 <!-- Blogs will be loaded here dynamically -->
                 <div class="blog-loading">
                     <div class="spinner"></div>
@@ -551,7 +551,7 @@
 <script src="js/shortcode.js" defer></script><!-- SHORTCODE FUCTIONS  -->
 <script src="js/jquery.bgscroll.js" defer></script><!-- BACKGROUND SCROLL -->
 <script src="js/switcher.js" defer></script>
-<script src="js/admin-integration.js" defer></script><!-- ADMIN INTEGRATION -->
+<script src="js/admin-integration.js?v=20261211" defer></script><!-- ADMIN INTEGRATION -->
 
 <script>
 // Initialize default blogs if not exists
@@ -569,6 +569,11 @@
         ];
         localStorage.setItem('adaBlogPosts', JSON.stringify(blogs));
     }
+
+    // 2026-12 guides: add to any stored list so returning visitors see them
+    var NEW_GUIDES = [{"id": "blog_abu-dhabi-building-permit-guide-tamm", "slug": "abu-dhabi-building-permit-guide-tamm", "url": "abu-dhabi-building-permit-guide-tamm.html", "category": "Permits", "title": "Building Permit in Abu Dhabi via TAMM: 2027 Guide", "date": "11 Dec 2026", "rawDate": "2026-12-11", "img": "images/blog/default/abu-dhabi-building-permit-guide-tamm.jpg", "excerpt": "Building or extending in Abu Dhabi? Here is how the building permit works through TAMM in 2027, and which approvals come with it.", "published": true, "viewCount": 0}, {"id": "blog_estidama-pearl-rating-guide-abu-dhabi", "slug": "estidama-pearl-rating-guide-abu-dhabi", "url": "estidama-pearl-rating-guide-abu-dhabi.html", "category": "Sustainability", "title": "Estidama Pearl Rating in Abu Dhabi: A Practical Guide", "date": "11 Dec 2026", "rawDate": "2026-12-11", "img": "images/blog/default/estidama-pearl-rating-guide-abu-dhabi.jpg", "excerpt": "Every new building in Abu Dhabi must meet Estidama. Here is how the Pearl Rating System works and how to plan for it from day one.", "published": true, "viewCount": 0}, {"id": "blog_abu-dhabi-civil-defence-approval-guide", "slug": "abu-dhabi-civil-defence-approval-guide", "url": "abu-dhabi-civil-defence-approval-guide.html", "category": "Civil Defence", "title": "Abu Dhabi Civil Defence (ADCD) Approval: Step-by-Step", "date": "11 Dec 2026", "rawDate": "2026-12-11", "img": "images/blog/default/abu-dhabi-civil-defence-approval-guide.jpg", "excerpt": "ADCD approval is needed for almost every building and fit-out in Abu Dhabi. Here are the stages, what is checked and how to avoid rejection.", "published": true, "viewCount": 0}, {"id": "blog_adafsa-restaurant-approval-abu-dhabi", "slug": "adafsa-restaurant-approval-abu-dhabi", "url": "adafsa-restaurant-approval-abu-dhabi.html", "category": "Food Safety", "title": "ADAFSA Approval for Restaurants and Cafes in Abu Dhabi", "date": "11 Dec 2026", "rawDate": "2026-12-11", "img": "images/blog/default/adafsa-restaurant-approval-abu-dhabi.jpg", "excerpt": "Every food business in Abu Dhabi needs ADAFSA approval. Here is the route from kitchen layout to opening day, and the mistakes to avoid.", "published": true, "viewCount": 0}, {"id": "blog_villa-extension-permit-abu-dhabi", "slug": "villa-extension-permit-abu-dhabi", "url": "villa-extension-permit-abu-dhabi.html", "category": "Villas", "title": "Villa Extension Permit in Abu Dhabi: What You Need", "date": "11 Dec 2026", "rawDate": "2026-12-11", "img": "images/blog/default/villa-extension-permit-abu-dhabi.jpg", "excerpt": "Extending or modifying your villa in Abu Dhabi or Al Ain? Here is the approval route through TAMM and what to check before you design.", "published": true, "viewCount": 0}];
+    NEW_GUIDES.forEach(function(g) { if (!blogs.some(function(b) { return b.id === g.id; })) blogs.push(g); });
+    localStorage.setItem('adaBlogPosts', JSON.stringify(blogs));
     
     // Load footer recent posts
     loadFooterRecentPosts();
@@ -602,7 +607,7 @@ function loadFooterRecentPosts() {
     
     container.innerHTML = recentBlogs.map(blog => {
         const date = formatFooterDate(blog.rawDate || blog.date || blog.createdAt);
-        const link = staticLinks[blog.id] || `blog-details.html?id=${blog.id}`;
+        const link = blog.url || staticLinks[blog.id] || `blog-details.html?id=${blog.id}`;
         return `
         <div class="bdr-light-blue widget-post clearfix bdr-b-1 m-b10 p-b10">
             <div class="mt-post-date text-center text-uppercase text-white p-tb5">

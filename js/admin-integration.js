@@ -141,7 +141,7 @@
             'blog_6': 'blog-details6.html',
             'blog_7': 'blog-details7.html'
         };
-        const detailsLink = staticLinks[blog.id] || blogLink;
+        const detailsLink = blog.url || staticLinks[blog.id] || blogLink;
 
         return `
         <!-- Blog Post ${index + 1} -->
