@@ -8,6 +8,8 @@
     RewriteEngine On
 
     # Stray pages of another site (alainapproval.com) that were indexed under this domain: 301 to the homepage
+    # Only for the abudhabi-approval.com host: alainapproval.com itself is served from public_html/alainapproval.com
+    RewriteCond %{HTTP_HOST} ^(www\.)?abudhabi-approval\.com$ [NC]
     RewriteRule ^alainapproval\.com(/.*)?$ https://www.abudhabi-approval.com/ [NC,R=301,L]
 
     # Force HTTPS
