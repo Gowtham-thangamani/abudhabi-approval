@@ -7,6 +7,9 @@
 <IfModule mod_rewrite.c>
     RewriteEngine On
 
+    # Stray pages of another site (alainapproval.com) that were indexed under this domain: 301 to the homepage
+    RewriteRule ^alainapproval\.com(/.*)?$ https://www.abudhabi-approval.com/ [NC,R=301,L]
+
     # Force HTTPS
     RewriteCond %{HTTPS} off
     RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
